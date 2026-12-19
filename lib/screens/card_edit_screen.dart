@@ -23,6 +23,8 @@ class _CardEditScreenState extends State<CardEditScreen> {
   late CardModel _original;
   late DateTime _expiryDate;
   late String _photo;
+  late TextEditingController _firstNameController;
+  late TextEditingController _lastNameController;
 
   bool get _isNew => widget.card == null;
 
@@ -47,9 +49,23 @@ class _CardEditScreenState extends State<CardEditScreen> {
         );
     _expiryDate = _original.expiry;
     _photo = _original.photoAsset;
+    _firstNameController = TextEditingController(text: _original.firstName);
+    _lastNameController = TextEditingController(text: _original.lastName);
   }
 
-  CardModel _preview() => _original.copyWith(expiry: _expiryDate, photoAsset: _photo);
+  CardModel _preview() => _original.copyWith(
+        firstName: _firstNameController.text.trim(),
+        lastName: _lastNameController.text.trim(),
+        expiry: _expiryDate,
+        photoAsset: _photo,
+      );
+
+  @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    super.dispose();
+  }
 
   Future<void> _pickExpiry() async {
     final picked = await showDatePicker(
@@ -148,6 +164,27 @@ class _CardEditScreenState extends State<CardEditScreen> {
                           borderRadius: BorderRadius.circular(14),
                           child: CardFace(card: _preview(), width: constraints.maxWidth),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                WhiteCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(text('holder'), style: AppText.h3),
+                      const SizedBox(height: 14),
+                      TextFormField(
+                        controller: _firstNameController,
+                        decoration: InputDecoration(labelText: text('first_name')),
+                        onChanged: (_) => setState(() {}),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _lastNameController,
+                        decoration: InputDecoration(labelText: text('last_name')),
+                        onChanged: (_) => setState(() {}),
                       ),
                     ],
                   ),

@@ -39,6 +39,11 @@ class AppState extends ChangeNotifier {
         if (cardsJson is List) {
           cards = cardsJson.whereType<Map<String, dynamic>>().map(CardModel.fromJson).toList();
         }
+        for (final card in cards) {
+          if (card.agency == 'Tramway de Sidi Bel Abbes') {
+            card.agency = "Tramway d'Alger";
+          }
+        }
         cards.removeWhere((c) => c.id == 'card-classique');
         final doleancesJson = json['doleances'];
         if (doleancesJson is List) {

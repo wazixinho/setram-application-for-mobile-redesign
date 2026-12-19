@@ -302,7 +302,7 @@ List<CardModel> demoCards() => [
         firstName: 'SETRAM',
         number: '1262 70',
         expiry: DateTime(2027, 2, 25),
-        agency: 'Tramway de Sidi Bel Abbes',
+        agency: "Tramway d'Alger",
         durationLabel: '90 Jours',
         remainingDays: 144,
         status: 'ACTIF',

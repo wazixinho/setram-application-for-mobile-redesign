@@ -81,12 +81,22 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('card spins in and rotates with a horizontal drag', (tester) async {
+  testWidgets('card flips on tap and horizontal drag', (tester) async {
     await _boot(tester, guest: true);
 
     await tester.tap(find.text('eTWASSEL Étudiant'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1100));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const ValueKey('card-back')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('card-flip')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('card-back')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('card-flip')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const ValueKey('card-back')), findsNothing);
 
     await tester.drag(find.byKey(const ValueKey('card-flip')), const Offset(-260, 0));

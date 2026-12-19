@@ -26,7 +26,7 @@ void main() {
     expect(cards.length, 1);
     expect(cards.first.product, 'eTWASSEL Étudiant');
     expect(cards.first.number, '1262 70');
-    expect(cards.first.agency, 'Tramway de Sidi Bel Abbes');
+    expect(cards.first.agency, "Tramway d'Alger");
     expect(cards.first.remainingDays, 144);
     expect(demoOrders(), isNotEmpty);
     expect(demoProfile().fullName, 'Setram A.');

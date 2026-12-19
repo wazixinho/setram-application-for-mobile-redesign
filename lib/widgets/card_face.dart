@@ -362,27 +362,24 @@ class InteractiveCard extends StatefulWidget {
   State<InteractiveCard> createState() => _InteractiveCardState();
 }
 
-class _InteractiveCardState extends State<InteractiveCard> with TickerProviderStateMixin {
-  late final AnimationController _spin = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  );
+class _InteractiveCardState extends State<InteractiveCard> with SingleTickerProviderStateMixin {
   late final AnimationController _flip = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 320),
+    duration: const Duration(milliseconds: 420),
   );
-
-  @override
-  void initState() {
-    super.initState();
-    _spin.forward();
-  }
 
   @override
   void dispose() {
-    _spin.dispose();
     _flip.dispose();
     super.dispose();
+  }
+
+  void _toggleFlip() {
+    _flip.animateTo(
+      _flip.value < 0.5 ? 1 : 0,
+      duration: const Duration(milliseconds: 420),
+      curve: Curves.easeInOutCubic,
+    );
   }
 
   void _onDragStart(DragStartDetails details) {
@@ -407,6 +404,7 @@ class _InteractiveCardState extends State<InteractiveCard> with TickerProviderSt
     return GestureDetector(
       key: const ValueKey('card-flip'),
       behavior: HitTestBehavior.opaque,
+      onTap: _toggleFlip,
       onHorizontalDragStart: _onDragStart,
       onHorizontalDragUpdate: _onDragUpdate,
       onHorizontalDragEnd: _onDragEnd,
@@ -414,12 +412,9 @@ class _InteractiveCardState extends State<InteractiveCard> with TickerProviderSt
         width: widget.width,
         height: height,
         child: AnimatedBuilder(
-          animation: Listenable.merge([_spin, _flip]),
+          animation: _flip,
           builder: (context, child) {
-            final spinT = Curves.easeInOutCubic.transform(_spin.value);
             final flipT = Curves.easeInOutCubic.transform(_flip.value);
-            final angleZ = (1 - spinT) * -math.pi * 2;
-            final scale = 0.86 + 0.14 * spinT;
             final angleY = flipT * math.pi;
             final showBack = angleY > math.pi / 2;
             final face = showBack
@@ -429,21 +424,12 @@ class _InteractiveCardState extends State<InteractiveCard> with TickerProviderSt
                     child: CardBackFace(card: widget.card, width: widget.width),
                   )
                 : RotatedCard(card: widget.card, width: widget.width);
-            return Opacity(
-              opacity: _spin.value.clamp(0.0, 1.0),
-              child: Transform.rotate(
-                angle: angleZ,
-                child: Transform.scale(
-                  scale: scale,
-                  child: Transform(
-                    alignment: Alignment.center,
-                    transform: Matrix4.identity()
-                      ..setEntry(3, 2, 0.0014)
-                      ..rotateY(angleY),
-                    child: face,
-                  ),
-                ),
-              ),
+            return Transform(
+              alignment: Alignment.center,
+              transform: Matrix4.identity()
+                ..setEntry(3, 2, 0.0014)
+                ..rotateY(angleY),
+              child: face,
             );
           },
         ),
