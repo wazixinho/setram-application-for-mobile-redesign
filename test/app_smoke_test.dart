@@ -47,45 +47,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('card detail shows the rotated card and opens the editor', (tester) async {
+  testWidgets('card detail keeps edit controls out of the card view', (tester) async {
     await _boot(tester, guest: true);
 
     await tester.tap(find.text('eTWASSEL Étudiant'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
+
     expect(find.text('اشتراك سنوي للخدمات الجامعية (365 يوما)'), findsOneWidget);
-    expect(find.text('Précédent'), findsNothing);
-
-    await tester.scrollUntilVisible(
-      find.text('Modifier la carte'),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Modifier la carte'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Aperçu de la carte'), findsOneWidget);
-    expect(find.byIcon(Icons.calendar_month_rounded), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('Choisir depuis la galerie'),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('Choisir depuis la galerie'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('Enregistrer'),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Enregistrer'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('اشتراك سنوي للخدمات الجامعية (365 يوما)'), findsOneWidget);
+    expect(find.text('Modifier la carte'), findsNothing);
+    expect(find.byIcon(Icons.edit_outlined), findsNothing);
+    expect(find.byKey(const ValueKey('card-flip')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-
   testWidgets('card flips on tap and horizontal drag', (tester) async {
     await _boot(tester, guest: true);
 

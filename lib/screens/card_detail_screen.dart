@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../widgets/card_face.dart';
 import '../widgets/design.dart';
-import 'card_edit_screen.dart';
 
 class CardDetailScreen extends StatefulWidget {
   const CardDetailScreen({super.key, this.initialIndex = 0});
@@ -91,20 +90,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
                   itemBuilder: (context, index) => Center(
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          InteractiveCard(card: cards[index], width: width),
-                          const SizedBox(height: 20),
-                          OutlinedButton.icon(
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(builder: (_) => CardEditScreen(card: cards[index])),
-                            ),
-                            icon: const Icon(Icons.edit_outlined, size: 18),
-                            label: Text(text('edit_card')),
-                          ),
-                        ],
-                      ),
+                      child: InteractiveCard(card: cards[index], width: width),
                     ),
                   ),
                 );
