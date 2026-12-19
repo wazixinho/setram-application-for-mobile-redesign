@@ -247,6 +247,7 @@ class NavyHeader extends StatelessWidget {
   const NavyHeader({
     super.key,
     required this.title,
+    this.titleStyle,
     this.leading,
     this.trailing,
     this.bottom,
@@ -255,6 +256,7 @@ class NavyHeader extends StatelessWidget {
   });
 
   final String title;
+  final TextStyle? titleStyle;
   final Widget? leading;
   final Widget? trailing;
   final Widget? bottom;
@@ -295,7 +297,7 @@ class NavyHeader extends StatelessWidget {
                             textAlign: TextAlign.center,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: (titleStyle ?? const TextStyle()).copyWith(
                               color: Colors.white,
                               fontSize: 21,
                               fontWeight: FontWeight.w700,

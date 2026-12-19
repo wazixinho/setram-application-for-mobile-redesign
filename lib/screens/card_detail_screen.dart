@@ -71,18 +71,12 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
       body: Column(
         children: [
           NavyHeader(
-            title: card.product,
+            title: 'اشتراك سنوي للخدمات الجامعية (365 يوما)',
+            titleStyle: const TextStyle(fontFamily: 'Amiri', fontSize: 24, height: 1.1),
             leading: CircleIconButton(
               icon: Icons.arrow_back_rounded,
               background: const Color(0x26FFFFFF),
               onTap: () => Navigator.of(context).pop(),
-            ),
-            trailing: CircleIconButton(
-              icon: Icons.edit_outlined,
-              background: const Color(0x26FFFFFF),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => CardEditScreen(card: card)),
-              ),
             ),
           ),
           Expanded(
@@ -97,7 +91,20 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
                   itemBuilder: (context, index) => Center(
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: InteractiveCard(card: cards[index], width: width),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          InteractiveCard(card: cards[index], width: width),
+                          const SizedBox(height: 20),
+                          OutlinedButton.icon(
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(builder: (_) => CardEditScreen(card: cards[index])),
+                            ),
+                            icon: const Icon(Icons.edit_outlined, size: 18),
+                            label: Text(text('edit_card')),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );

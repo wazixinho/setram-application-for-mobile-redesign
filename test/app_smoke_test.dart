@@ -53,10 +53,15 @@ void main() {
     await tester.tap(find.text('eTWASSEL Étudiant'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('eTWASSEL Étudiant'), findsOneWidget);
+    expect(find.text('اشتراك سنوي للخدمات الجامعية (365 يوما)'), findsOneWidget);
     expect(find.text('Précédent'), findsNothing);
 
-    await tester.tap(find.byIcon(Icons.edit_outlined).first);
+    await tester.scrollUntilVisible(
+      find.text('Modifier la carte'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Modifier la carte'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Aperçu de la carte'), findsOneWidget);
@@ -77,7 +82,7 @@ void main() {
     await tester.tap(find.text('Enregistrer'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('eTWASSEL Étudiant'), findsOneWidget);
+    expect(find.text('اشتراك سنوي للخدمات الجامعية (365 يوما)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
